@@ -152,7 +152,7 @@ function fitFont(
 ) {
   let size = maxSize;
   do {
-    context.font = `${weight} ${size}px Arial, Helvetica, sans-serif`;
+    context.font = `${weight} ${size}px Almarai, Arial, Helvetica, sans-serif`;
     if (context.measureText(text).width <= maxWidth) {
       return size;
     }
@@ -173,7 +173,7 @@ function drawFittedText(
   weight = 800,
 ) {
   const size = fitFont(context, text, maxSize, minSize, maxWidth, weight);
-  context.font = `${weight} ${size}px Arial, Helvetica, sans-serif`;
+  context.font = `${weight} ${size}px Almarai, Arial, Helvetica, sans-serif`;
   context.fillStyle = color;
   context.fillText(text, x, y);
 }
@@ -313,7 +313,7 @@ function drawPhotoWell(
       context.lineTo(x + stripe + height, y + height);
       context.stroke();
     }
-    context.font = "800 42px Arial, Helvetica, sans-serif";
+    context.font = "800 42px Almarai, Arial, Helvetica, sans-serif";
     context.textAlign = "center";
     context.fillStyle = "#06341f";
     context.fillText(placeholder, x + width / 2, y + height / 2 + 14);
@@ -358,14 +358,14 @@ function drawBackground(
   height: number,
 ) {
   const gradient = context.createLinearGradient(0, 0, width, height);
-  gradient.addColorStop(0, "#061b13");
-  gradient.addColorStop(0.38, "#0b4c31");
-  gradient.addColorStop(0.72, "#15834c");
-  gradient.addColorStop(1, "#f3c55b");
+  gradient.addColorStop(0, "#050706");
+  gradient.addColorStop(0.382, "#102e21");
+  gradient.addColorStop(0.618, "#17623d");
+  gradient.addColorStop(1, "#8fae69");
   context.fillStyle = gradient;
   context.fillRect(0, 0, width, height);
 
-  context.strokeStyle = "rgba(226, 255, 206, 0.12)";
+  context.strokeStyle = "rgba(225, 224, 204, 0.12)";
   context.lineWidth = 2;
   for (let x = -height; x < width; x += 78) {
     context.beginPath();
@@ -373,6 +373,28 @@ function drawBackground(
     context.lineTo(x + height, height);
     context.stroke();
   }
+
+  context.strokeStyle = "rgba(225, 224, 204, 0.08)";
+  context.lineWidth = 1;
+  for (let x = 0; x < width; x += 96) {
+    context.beginPath();
+    context.moveTo(x, 0);
+    context.lineTo(x, height);
+    context.stroke();
+  }
+  for (let y = 0; y < height; y += 96) {
+    context.beginPath();
+    context.moveTo(0, y);
+    context.lineTo(width, y);
+    context.stroke();
+  }
+
+  context.strokeStyle = "rgba(225, 224, 204, 0.32)";
+  context.lineWidth = 2;
+  context.beginPath();
+  context.moveTo(width * 0.618, 0);
+  context.lineTo(width * 0.618, height);
+  context.stroke();
 
   context.fillStyle = "rgba(0, 0, 0, 0.14)";
   context.fillRect(0, height - 210, width, 210);
@@ -396,26 +418,26 @@ function drawTopBadge(
 
   context.fillStyle = "#b8ff83";
   context.font = compact
-    ? "900 56px Arial, Helvetica, sans-serif"
-    : "900 72px Arial, Helvetica, sans-serif";
+    ? "800 56px Almarai, Arial, Helvetica, sans-serif"
+    : "800 72px Almarai, Arial, Helvetica, sans-serif";
   context.fillText("HACKER HOUSE", x + 34, y + (compact ? 66 : 82));
 
   context.fillStyle = "#ffffff";
   context.font = compact
-    ? "800 34px Arial, Helvetica, sans-serif"
-    : "800 44px Arial, Helvetica, sans-serif";
+    ? "800 34px Almarai, Arial, Helvetica, sans-serif"
+    : "800 44px Almarai, Arial, Helvetica, sans-serif";
   context.fillText("GOA 2026", x + 36, y + height - 25);
 
   context.textAlign = "right";
   context.fillStyle = "#ffd76d";
   context.font = compact
-    ? "800 24px Arial, Helvetica, sans-serif"
-    : "800 30px Arial, Helvetica, sans-serif";
+    ? "800 24px Almarai, Arial, Helvetica, sans-serif"
+    : "800 30px Almarai, Arial, Helvetica, sans-serif";
   context.fillText("#FrameInGoa", x + width - 34, y + 54);
   context.fillStyle = "#dff9b9";
   context.font = compact
-    ? "700 18px Arial, Helvetica, sans-serif"
-    : "700 22px Arial, Helvetica, sans-serif";
+    ? "700 18px Almarai, Arial, Helvetica, sans-serif"
+    : "700 22px Almarai, Arial, Helvetica, sans-serif";
   context.fillText("GOA, INDIA | 28-31 OCT", x + width - 34, y + height - 31);
   context.textAlign = "start";
 }
@@ -428,7 +450,7 @@ function drawPill(
   color: string,
   textColor = "#042117",
 ) {
-  context.font = "800 26px Arial, Helvetica, sans-serif";
+  context.font = "800 26px Almarai, Arial, Helvetica, sans-serif";
   const width = Math.min(context.measureText(text).width + 42, 440);
   fillRoundedRect(context, x, y, width, 52, 8, color);
   context.fillStyle = textColor;
@@ -449,12 +471,12 @@ function drawIdCard(
 
   fillRoundedRect(context, 98, 256, 312, 58, 8, "rgba(255, 247, 210, 0.92)");
   context.fillStyle = "#082418";
-  context.font = "900 25px Arial, Helvetica, sans-serif";
+  context.font = "800 25px Almarai, Arial, Helvetica, sans-serif";
   context.fillText("BUILDER ID CARD", 124, 293);
 
   fillRoundedRect(context, 670, 806, 260, 56, 8, "rgba(4, 36, 24, 0.92)");
   context.fillStyle = "#b8ff83";
-  context.font = "900 23px Arial, Helvetica, sans-serif";
+  context.font = "800 23px Almarai, Arial, Helvetica, sans-serif";
   context.fillText("HHG-2026", 700, 843);
 
   fillRoundedRect(context, 74, 914, CARD_WIDTH - 148, 356, 8, "rgba(246, 255, 236, 0.94)");
@@ -468,7 +490,7 @@ function drawIdCard(
   context.fillStyle = "#06341f";
   drawFittedText(context, name.toUpperCase(), 116, 1006, 790, 78, 44, "#06341f", 900);
 
-  context.font = "500 32px Arial, Helvetica, sans-serif";
+  context.font = "400 32px Almarai, Arial, Helvetica, sans-serif";
   const lines = wrapText(context, tagline, 790, 2);
   context.fillStyle = "#2a5b43";
   lines.forEach((line, index) => {
@@ -480,10 +502,10 @@ function drawIdCard(
 
   fillRoundedRect(context, 116, 1218, 816, 70, 8, "#062117");
   context.fillStyle = "#dff9b9";
-  context.font = "800 21px Arial, Helvetica, sans-serif";
+  context.font = "800 21px Almarai, Arial, Helvetica, sans-serif";
   context.fillText("GENERATED BUILDER CLASS", 144, 1246);
   context.fillStyle = "#ffffff";
-  context.font = "900 30px Arial, Helvetica, sans-serif";
+  context.font = "800 30px Almarai, Arial, Helvetica, sans-serif";
   context.fillText(generatedClass, 144, 1280);
 
   context.save();
@@ -491,7 +513,7 @@ function drawIdCard(
   context.rotate(-0.08);
   fillRoundedRect(context, 0, 0, 44, 276, 8, "#0a4f33");
   context.fillStyle = "#b8ff83";
-  context.font = "900 22px Arial, Helvetica, sans-serif";
+  context.font = "800 22px Almarai, Arial, Helvetica, sans-serif";
   context.textAlign = "center";
   [..."GOA"].forEach((letter, index) => {
     context.fillText(letter, 22, 54 + index * 64);
@@ -499,7 +521,7 @@ function drawIdCard(
   context.restore();
 
   context.fillStyle = "rgba(255, 255, 255, 0.72)";
-  context.font = "700 24px Arial, Helvetica, sans-serif";
+  context.font = "700 24px Almarai, Arial, Helvetica, sans-serif";
   context.fillText("HH GOA 2026 | 2:47 PM STUDIO | BUILD-STATION RESIDENCY", 74, 1318);
 }
 
@@ -518,20 +540,20 @@ function drawMiniPersonCard(
 
   drawPhotoWell(context, image, x + 28, y + 28, width - 56, height - 200, 8, "PHOTO");
 
-  context.font = "900 46px Arial, Helvetica, sans-serif";
+  context.font = "800 46px Almarai, Arial, Helvetica, sans-serif";
   context.fillStyle = "#06341f";
   context.fillText(String(index + 1).padStart(2, "0"), x + 34, y + height - 132);
 
   const name = person.name.trim() || `BUILDER ${index + 1}`;
   drawFittedText(context, name.toUpperCase(), x + 104, y + height - 126, width - 136, 44, 26, "#06341f", 900);
 
-  context.font = "700 24px Arial, Helvetica, sans-serif";
+  context.font = "700 24px Almarai, Arial, Helvetica, sans-serif";
   context.fillStyle = "#2a5b43";
   const stack = (person.stack.trim() || "stack / role").toUpperCase();
   context.fillText(stack, x + 104, y + height - 84);
 
   context.fillStyle = "#0a4f33";
-  context.font = "800 23px Arial, Helvetica, sans-serif";
+  context.font = "800 23px Almarai, Arial, Helvetica, sans-serif";
   context.fillText(builderClass(person).toUpperCase(), x + 104, y + height - 46);
 }
 
@@ -545,10 +567,10 @@ function drawTeamFrame(
   drawTopBadge(context, 72, 54, TEAM_WIDTH - 144, true);
 
   context.fillStyle = "#fff7d2";
-  context.font = "900 62px Arial, Helvetica, sans-serif";
+  context.font = "800 62px Almarai, Arial, Helvetica, sans-serif";
   context.fillText("TEAM FRAME", 82, 250);
   context.fillStyle = "#dff9b9";
-  context.font = "700 28px Arial, Helvetica, sans-serif";
+  context.font = "700 28px Almarai, Arial, Helvetica, sans-serif";
   context.fillText("Bring your crew into one combined HH Goa graphic.", 86, 292);
 
   const activePeople = people.slice(0, MAX_PEOPLE);
@@ -577,10 +599,10 @@ function drawTeamFrame(
 
   fillRoundedRect(context, TEAM_WIDTH - 530, 238, 455, 68, 8, "rgba(2, 21, 15, 0.88)");
   context.fillStyle = "#b8ff83";
-  context.font = "900 27px Arial, Helvetica, sans-serif";
+  context.font = "800 27px Almarai, Arial, Helvetica, sans-serif";
   context.fillText("#FrameInGoa", TEAM_WIDTH - 498, 281);
   context.fillStyle = "rgba(255, 255, 255, 0.72)";
-  context.font = "700 24px Arial, Helvetica, sans-serif";
+  context.font = "700 24px Almarai, Arial, Helvetica, sans-serif";
   context.fillText("HH GOA 2026 | SHIP TOGETHER", 72, TEAM_HEIGHT - 44);
 }
 
@@ -624,6 +646,8 @@ export default function Home() {
       const height = mode === "id" ? CARD_HEIGHT : TEAM_HEIGHT;
       canvas.width = width;
       canvas.height = height;
+
+      await document.fonts.ready;
 
       const images = await Promise.all(
         people.map(async (person) => {
@@ -771,15 +795,58 @@ export default function Home() {
 
   return (
     <main className="appShell">
-      <section className="generator">
-        <div className="controlPanel" aria-label="Generator controls">
+      <section className="cinematicStage">
+        <video
+          className="stageVideo"
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          aria-hidden="true"
+        />
+        <div className="stageTint" aria-hidden="true" />
+        <div className="stageTiles" aria-hidden="true" />
+        <div className="stageNoise" aria-hidden="true" />
+
+        <nav className="siteNav" aria-label="Frame generator navigation">
+          <a className="navIdentity" href="#frame-maker" aria-label="HH Goa frame generator home">
+            <span>HH</span>
+            <strong>GOA '26</strong>
+          </a>
+          <div className="navModes">
+            <button
+              type="button"
+              aria-current={mode === "id" ? "page" : undefined}
+              onClick={() => setMode("id")}
+            >
+              Builder ID
+            </button>
+            <button
+              type="button"
+              aria-current={mode === "team" ? "page" : undefined}
+              onClick={() => setMode("team")}
+            >
+              Team Frame
+            </button>
+            <a href="#export">Export</a>
+          </div>
+        </nav>
+
+        <div className="generator" id="frame-maker">
+          <div className="controlPanel" aria-label="Generator controls">
+          <p className="panelEyebrow">Frame in Goa / 2026</p>
           <div className="brandLockup">
             <span className="brandMark">HH</span>
             <div>
               <p>Goa, India | 28-31 Oct 2026</p>
-              <h1>HH Goa Frame Generator</h1>
+              <h1>Make your<br />builder ID<sup>*</sup></h1>
             </div>
           </div>
+
+          <p className="panelIntro">
+            One photo. Your stack. A Goa-built identity ready for the radar.
+          </p>
 
           <div className="modeTabs" aria-label="Output format">
             <button
@@ -883,9 +950,9 @@ export default function Home() {
           >
             Add Teammate
           </button>
-        </div>
+          </div>
 
-        <div className="previewPanel">
+          <div className="previewPanel" id="export">
           <div className="badgeStrip">
             <span>Hacker House Goa 2026</span>
             <strong>{mode === "id" ? leadClass : `${people.length} builders`}</strong>
@@ -922,6 +989,7 @@ export default function Home() {
           <p className="statusLine" role="status">
             {status}
           </p>
+          </div>
         </div>
       </section>
     </main>
